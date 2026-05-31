@@ -35,6 +35,13 @@ h1.disk_image = image
 h1_if = h1.addInterface("if0")
 h1_if.addAddress(pg.IPv4Address("10.0.0.1", "255.0.0.0"))
 
+h1.addService(
+    pg.Execute(
+        shell="sh",
+        command="sudo bash /local/repository/setup.sh h1"
+    )
+)
+
 # Host h2
 h2 = request.RawPC("h2")
 h2.hardware_type = params.hardware_type
@@ -42,6 +49,13 @@ h2.disk_image = image
 
 h2_if = h2.addInterface("if0")
 h2_if.addAddress(pg.IPv4Address("10.0.0.2", "255.0.0.0"))
+
+h2.addService(
+    pg.Execute(
+        shell="sh",
+        command="sudo bash /local/repository/setup.sh h2"
+    )
+)
 
 # Direct link between h1 and h2
 link = request.Link("h1-h2-link")
