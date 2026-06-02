@@ -15,11 +15,18 @@ import geni.rspec.pg as pg
 pc = portal.Context()
 request = pc.makeRequestRSpec()
 
+node_types = [
+    ("d430", "Emulab, d430"),
+    ("d710", "Emulab, d710"),
+    ("d740", "Emulab, d740"),
+]
+
 pc.defineParameter(
     "hardware_type",
     "Hardware type",
     portal.ParameterType.STRING,
-    "d430",
+    defaultValue=node_types[0],
+    legalValues=node_types,
     longDescription="POWDER node hardware type. Default is d430."
 )
 
